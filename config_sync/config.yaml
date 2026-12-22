@@ -1,0 +1,45 @@
+# The Config Sync to Git app. Design: docs/addon-design.md in the workspace repo.
+# Installed and updated with scripts/Deploy-ConfigSyncApp.ps1; raise version for each deploy.
+name: Config Sync to Git
+version: "0.1.3"
+image: ghcr.io/lamey-home/ha-config-sync-{arch}
+slug: config_sync
+description: Keeps HA's config in git, with Check, Pull, Push, Discard and Roll back buttons.
+arch:
+  - aarch64
+  - amd64
+init: false
+startup: application
+boot: auto
+# A stop waits for a deploy in progress (the most HA allows).
+timeout: 300
+stdin: true
+homeassistant_api: true
+hassio_api: true
+# Enough for the config check, restart and versions; nothing else of the Supervisor's.
+hassio_role: homeassistant
+map:
+  # Read-only until Phase 4: the app can't write to /config, whatever bugs it has.
+  - type: homeassistant_config
+    path: /config
+    read_only: true
+options:
+  repository: ""
+  committer_name: ""
+  committer_email: ""
+  check_interval_minutes: 15
+  backup_location: ""
+  allow_pull: false
+  allow_push: false
+  allow_discard: false
+  allow_rollback: false
+schema:
+  repository: str
+  committer_name: str
+  committer_email: email
+  check_interval_minutes: int(5,1440)
+  backup_location: str?
+  allow_pull: bool
+  allow_push: bool
+  allow_discard: bool
+  allow_rollback: bool

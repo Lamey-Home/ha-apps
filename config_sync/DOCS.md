@@ -1,0 +1,26 @@
+# Config Sync to Git
+
+Keeps Home Assistant's configuration in git, synced with a GitHub repository. The full design is in the
+workspace repo's `docs/addon-design.md`; this page covers setting the app up.
+
+## Settings
+
+| Setting | What to put there |
+|---|---|
+| `repository` | The config repo's SSH address, e.g. `git@github.com:<owner>/<repo>.git` |
+| `committer_name`, `committer_email` | Who commits made from HA (Push, Roll back) are by: your GitHub noreply address |
+| `check_interval_minutes` | How often to check GitHub and `/config` (default 15) |
+| `backup_location` | The network storage mount for deploy backups, as HA lists it; empty for HA's own storage |
+| `allow_pull`, `allow_push`, `allow_discard`, `allow_rollback` | Each action's switch; all off at first |
+
+## First start
+
+The app makes its own deploy key and shows the public half in its log and in a notification. Add it to the
+repository on GitHub (Settings > Deploy keys), read-only at first. The app retries every minute until GitHub accepts
+it, then checks. It never writes to `/config` in this version: `/config` is mounted read-only.
+
+## Buttons
+
+The YAML package `custom_yaml/packages/include/config_sync.yaml` in the config repo defines the status sensor and the
+buttons. Commands can also be sent from Developer tools, Actions: `hassio.app_stdin` with `app: local_config_sync` and
+`input: check` (or `pull`, `push`, `discard`, `rollback`, `rollback deploy/<yyyyMMdd-HHmmss>`).
