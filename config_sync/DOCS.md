@@ -1,7 +1,10 @@
 # Config Sync to Git
 
 Keeps Home Assistant's configuration in git, synced with a GitHub repository. The full design is in the
-workspace repo's `docs/addon-design.md`; this page covers setting the app up.
+workspace repo's `docs/addon-design.md` (a private repo); this page covers setting the app up.
+
+**A personal project, without support.** It's public so that its owner's Home Assistant can install it without a
+login. It's unfinished, and it needs a YAML package and checks (CI) in the config repo that aren't published here.
 
 ## Settings
 
