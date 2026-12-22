@@ -22,5 +22,12 @@ it, then checks. It never writes to `/config` in this version: `/config` is moun
 ## Buttons
 
 The YAML package `custom_yaml/packages/include/config_sync.yaml` in the config repo defines the status sensor and the
-buttons. Commands can also be sent from Developer tools, Actions: `hassio.app_stdin` with `app: local_config_sync` and
-`input: check` (or `pull`, `push`, `discard`, `rollback`, `rollback deploy/<yyyyMMdd-HHmmss>`).
+buttons. Commands can also be sent from Developer tools, Actions: `hassio.app_stdin` with the app's slug and
+`input: check` (or `pull`, `push`, `discard`, `rollback`, `rollback deploy/<yyyyMMdd-HHmmss>`). The slug is
+`21bda03e_config_sync` when installed from `https://github.com/Lamey-Home/ha-apps`, `local_config_sync` when
+copied to the local apps folder.
+
+## Updates
+
+Installed from the app repository, HA offers each new version (Settings > Apps, or the
+`update.config_sync_to_git_update` entity on a dashboard). Updating doesn't touch `/config`.
