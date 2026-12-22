@@ -31,3 +31,5 @@ copied to the local apps folder.
 
 Installed from the app repository, HA offers each new version (Settings > Apps, or the
 `update.config_sync_to_git_update` entity on a dashboard). Updating doesn't touch `/config`.
+After an update made outside that entity (Settings > Apps, or the `ha` command), the entity can lag for up to 15
+minutes: HA re-reads app versions from the Supervisor on that schedule.
