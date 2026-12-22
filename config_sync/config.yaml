@@ -1,6 +1,6 @@
 # Config Sync to Git. Published by Lamey-Home/ha-config-sync's CI: don't edit here.
 name: Config Sync to Git
-version: "0.1.15"
+version: "0.1.16"
 image: ghcr.io/lamey-home/ha-app-config-sync-{arch}
 slug: config_sync
 description: Keeps HA's config in git, with Check, Pull, Push, Discard and Roll back buttons.
