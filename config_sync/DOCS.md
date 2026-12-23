@@ -27,7 +27,7 @@ It changes `/config` only for an action whose switch is on, and only when you st
 ## Buttons
 
 The YAML package `custom_yaml/packages/include/config_sync.yaml` in the config repo defines the status sensor and the
-buttons. Commands can also be sent from Developer tools, Actions: `hassio.app_stdin` with the app's slug and
+buttons. Commands can also be sent from Settings > Tools > Actions (Developer tools in older HA versions): `hassio.app_stdin` with the app's slug and
 `input: check` (or `pull`, `push`, `discard`, `rollback`, `rollback deploy/<yyyyMMdd-HHmmss>`). The slug is
 `21bda03e_config_sync` when installed from `https://github.com/Lamey-Home/ha-apps`, `local_config_sync` when
 copied to the local apps folder.
