@@ -3,6 +3,7 @@ name: Config Sync to Git
 version: "0.1.18"
 image: ghcr.io/lamey-home/ha-app-config-sync-{arch}
 slug: config_sync
+url: https://github.com/Lamey-Home/ha-apps/blob/main/config_sync/DOCS.md
 description: Keeps HA's config in git, with Check, Pull, Push, Discard and Roll back buttons.
 arch:
   - aarch64
