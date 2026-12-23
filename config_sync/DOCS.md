@@ -19,8 +19,10 @@ login. It's unfinished, and it needs a YAML package and checks (CI) in the confi
 ## First start
 
 The app makes its own deploy key and shows the public half in its log and in a notification. Add it to the
-repository on GitHub (Settings > Deploy keys), read-only at first. The app retries every minute until GitHub accepts
-it, then checks, and logs the result (again only when it changes; changed files by name only). It never writes to `/config` in this version: `/config` is mounted read-only.
+repository on GitHub (Settings > Deploy keys) with write access: Push, and the tag each Pull leaves, need it. The app retries every minute until GitHub accepts
+it, then checks, and logs the result (again only when it changes; changed files by name only).
+
+It changes `/config` only for an action whose switch is on, and only when you start that action.
 
 ## Buttons
 
