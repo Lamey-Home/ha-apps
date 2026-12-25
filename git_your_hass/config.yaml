@@ -1,6 +1,6 @@
 # Git Your HASS. Published by Lamey-Home/git-your-hass's CI: don't edit here.
 name: Git Your HASS
-version: "0.3.2"
+version: "0.3.3"
 image: ghcr.io/lamey-home/git-your-hass-{arch}
 slug: git_your_hass
 url: https://github.com/Lamey-Home/ha-apps/blob/main/git_your_hass/DOCS.md
