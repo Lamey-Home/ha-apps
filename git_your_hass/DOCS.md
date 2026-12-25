@@ -32,6 +32,10 @@ buttons. Commands can also be sent from Settings > Tools > Actions (Developer to
 `21bda03e_git_your_hass` when installed from `https://github.com/Lamey-Home/ha-apps`, `local_git_your_hass` when
 copied to the local apps folder.
 
+**Admins only.** HA refuses the buttons and commands to anyone who isn't an admin, and that can't be turned off. One
+thing to know: an automation runs without a user. If you make one that presses these buttons, anyone who can set it off can
+start that action.
+
 ## Updates
 
 Installed from the app repository, HA offers each new version (Settings > Apps, or the
