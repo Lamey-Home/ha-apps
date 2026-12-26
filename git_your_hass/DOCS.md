@@ -20,7 +20,7 @@ login. It's unfinished, and it needs a YAML package and checks (CI) in the confi
 
 The app makes its own deploy key and shows the public half in its log and in a notification. Add it to the
 repository on GitHub (Settings > Deploy keys) with write access: Push, and the tag each Pull leaves, need it. The app retries every minute until GitHub accepts
-it, then checks, and logs the result (again only when it changes; changed files by name only).
+it, then checks, and logs the result (again only when it changes, or when you press Check now; changed files by name only).
 
 It changes `/config` only for an action whose switch is on, and only when you start that action.
 
@@ -28,13 +28,28 @@ It changes `/config` only for an action whose switch is on, and only when you st
 
 The YAML package `git_your_hass.yaml` in the config repo's packages defines the status sensor and the
 buttons. Commands can also be sent from Settings > Tools > Actions (Developer tools in older HA versions): `hassio.app_stdin` with the app's slug and
-`input: check` (or `pull`, `push`, `discard`, `rollback`, `rollback deploy/<yyyyMMdd-HHmmss>`). The slug is
-`21bda03e_git_your_hass` when installed from `https://github.com/Lamey-Home/ha-apps`, `local_git_your_hass` when
+`input: check`. The others only run for a user, so they need more:
+
+```yaml
+action: hassio.app_stdin
+data:
+  app: 21bda03e_git_your_hass
+  input:
+    command: rollback   # or pull, push, discard
+    tag: deploy/20270101-000100   # only for rollback, and only to go further back than the previous deploy
+    user: "{{ context.user_id }}"
+```
+
+The slug is `21bda03e_git_your_hass` when installed from `https://github.com/Lamey-Home/ha-apps`, `local_git_your_hass` when
 copied to the local apps folder.
 
-**Admins only.** HA refuses the buttons and commands to anyone who isn't an admin, and that can't be turned off. One
-thing to know: an automation runs without a user. If you make one that presses these buttons, anyone who can set it off can
-start that action.
+**Admins only.** HA refuses the buttons and commands to anyone who isn't an admin, and that can't be turned off.
+An automation runs without a user, so anyone who can set it off could start an action. That's why the app refuses
+everything but Check from an automation. It says so once a day per action, however often the automation runs.
+Programs that control HA from outside, such as Node-RED, are signed in as a user, so the app can't tell them from a person.
+
+**"Only runs when a user starts it", but you did press the button?** Then the YAML package in HA is older than the app.
+Put the current package in the config repo, and start that one Pull from Settings > Tools > Actions, as above.
 
 ## Updates
 
